@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <!-- 앱 받는 주소. 앱이 스토어나 TestFlight 에 나오면 content 에 적는다. 비면 복사만 한다. -->
+    <meta name="app-url" id="app-url" content="" />
+    <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-/ZGAbD6Y+iPu8bxVzUaZ8vtQ7pugn1ti/+lJvMGRcUo='; script-src 'sha256-zLDsmqyRcddb36CQxumjJeB9DY2rTyBqRxfMHXq7l9A='; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>아기 사진 캘린더 초대</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="베이비 캘린더" />
+    <meta property="og:title" content="가족이 아기 사진 캘린더에 초대했어요" />
+    <meta property="og:description" content="눌러서 아기 사진을 함께 봐요" />
+    <meta property="og:image" content="https://soen234.github.io/baby/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" href="star.png" />
+    <style>
+    :root {
+      --canvas: #fff;
+      --surface: #f3f3f1;
+      --band: #ffe59a;
+      --ink: #171a3d;
+      --ink-secondary: #5c5c5c;
+      --coral: #c4512f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #000;
+        --surface: #1c1c1e;
+        --band: #52441c;
+        --ink: #f5f5f5;
+        --ink-secondary: #b4b4ba;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    html {
+      /* 아이폰의 「글자 크게」 설정을 따른다. 모르는 브라우저는 이 줄을 건너뛴다. */
+      font: -apple-system-body;
+    }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        system-ui, sans-serif;
+      font-size: max(18px, min(1.2rem, 11vw));
+      line-height: 1.5;
+      text-align: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .band {
+      background: var(--band);
+      padding: calc(12px + env(safe-area-inset-top)) 20px 8px;
+    }
+    .band img {
+      /* 작은 폰에서도 두 단추가 첫 화면에 함께 보이도록 화면 높이에 맞춰 줄인다. */
+      display: block;
+      width: clamp(88px, 18svh, 160px);
+      height: auto;
+      margin: 0 auto;
+    }
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: max(28px, min(1.65rem, 12vw));
+      line-height: 1.3;
+      text-wrap: balance;
+    }
+    section + section {
+      margin-top: 28px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1em;
+      line-height: 1.3;
+    }
+    p {
+      margin: 8px 0 0;
+    }
+    #message {
+      margin: 0;
+      font-size: 1.15em;
+      font-weight: 600;
+    }
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 64px;
+      margin: 8px 0 0;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 32px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.1em;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .button:active {
+      opacity: 0.75;
+    }
+    .button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+    .primary {
+      background: var(--coral);
+      color: #fff;
+    }
+    #kakao {
+      color: var(--ink-secondary);
+    }
+    #result {
+      font-weight: 600;
+      outline: none;
+    }
+    #address {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      text-align: left;
+      word-break: break-all;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+    </style>
+  </head>
+  <body>
+    <div
+      class="band"><img src="star.png" alt="" width="160" height="160" /></div>
+    <main>
+      <h1 id="title">가족이 아기 사진 캘린더에 초대했어요</h1>
+      <p id="message" hidden></p>
+      <div id="steps" hidden>
+        <section>
+          <h2 id="no-app"></h2>
+          <p id="not-in-store" hidden></p>
+          <button id="copy" class="button primary" type="button"></button>
+          <p id="result" role="status" tabindex="-1"></p>
+          <p id="address" translate="no" hidden></p>
+          <a id="get-app" class="button primary" hidden></a>
+          <p id="paste" hidden></p>
+        </section>
+        <section>
+          <h2 id="has-app"></h2>
+          <a id="open" class="button"></a>
+          <p id="kakao" hidden></p>
+        </section>
+      </div>
+    </main>
+    <script>
+    const TEXTS = {
+      ko: {
+        pageTitle: "아기 사진 캘린더 초대",
+        title: "가족이 아기 사진 캘린더에 초대했어요",
+        noApp: "앱이 처음이면",
+        notInStore:
+          "앱이 아직 스토어에 없어요. 초대한 분께 받는 법을 물어봐 주세요",
+        copyAndGetApp: "초대 복사하고 앱 받기",
+        copyOnly: "초대 복사하기",
+        copied: "초대를 복사했어요",
+        copyByHand: "복사가 안 됐어요. 아래 주소를 길게 눌러 복사해 주세요",
+        getApp: "앱 받기",
+        paste: "앱을 받은 뒤 첫 화면에서 「초대받았어요」를 누르고 붙여넣어 주세요",
+        hasApp: "앱이 있으면",
+        open: "앱에서 열기",
+        kakao:
+          "앱이 있는데 안 열리면 카카오톡 메뉴에서 「다른 브라우저로 열기」를 눌러 주세요",
+        broken: "링크가 잘렸어요. 보낸 분께 다시 받아 주세요",
+        android: "안드로이드 앱은 준비하고 있어요",
+        computer: "아이폰에서 열어 주세요",
+      },
+      en: {
+        pageTitle: "Baby photo calendar invite",
+        title: "Your family invited you to a baby photo calendar",
+        noApp: "New to the app?",
+        notInStore:
+          "The app isn’t in the App Store yet. Ask the person who invited you how to get it",
+        copyAndGetApp: "Copy invite and get the app",
+        copyOnly: "Copy invite",
+        copied: "Invite copied",
+        copyByHand: "Couldn’t copy. Touch and hold the address below to copy it",
+        getApp: "Get the app",
+        paste:
+          "After you get the app, tap the invite button on its first screen and paste",
+        hasApp: "Already have the app?",
+        open: "Open in the app",
+        kakao:
+          "Have the app but it doesn’t open? Choose “Open in another browser” from the KakaoTalk menu",
+        broken: "This link is incomplete. Ask the sender for a new one",
+        android: "The Android app is on its way",
+        computer: "Open this link on your iPhone",
+      },
+    };
+
+    /** `#` 뒤의 초대 코드. 서버가 만드는 32자 16진수가 아니면 null. 서버처럼 대소문자는 가리지 않는다. */
+    function readCode(hash) {
+      const code = hash.replace(/^#/, "").toLowerCase();
+      return /^[0-9a-f]{32}$/.test(code) ? code : null;
+    }
+
+    function pickLanguage(language) {
+      return /^ko\b/i.test(language ?? "") ? "ko" : "en";
+    }
+
+    /** 아이패드는 맥이라고 밝히지만 손가락을 여럿 받는다. 아이폰 앱을 받을 수 있어 아이폰으로 본다. */
+    function pickDevice(userAgent, maxTouchPoints) {
+      if (/Android/i.test(userAgent)) return "android";
+      if (/iPhone|iPad|iPod/.test(userAgent)) return "iphone";
+      if (/Macintosh/.test(userAgent) && maxTouchPoints > 1) return "iphone";
+      return "computer";
+    }
+
+    function isKakaoTalk(userAgent) {
+      return /KAKAOTALK/i.test(userAgent);
+    }
+
+    /** 보일 화면 하나. `invite` 만 단추가 있고 나머지는 같은 이름의 글 한 줄이다. */
+    function pickScreen(device, code) {
+      if (device === "android") return "android";
+      if (!code) return "broken";
+      return device === "computer" ? "computer" : "invite";
+    }
+
+    function appLink(code) {
+      return `com.seungheon.babycalendar://invite#${code}`;
+    }
+
+    /** 지금 열린 주소 대신 정해 둔 주소로 만든다. 메신저가 덧붙인 꼬리가 따라가지 않는다. */
+    function inviteLink(code) {
+      return `https://soen234.github.io/baby/#${code}`;
+    }
+
+    /** 복사가 막혔으면 옮겨 가지 않는다. 초대를 못 가진 채 스토어로 가면 되돌아와야 한다. */
+    function pickAfterCopy(copied, appUrl) {
+      return copied
+        ? { result: "copied", showAddress: false, goTo: appUrl || null }
+        : { result: "copyByHand", showAddress: true, goTo: null };
+    }
+
+    function start() {
+      const byId = (id) => document.getElementById(id);
+      const appUrl = byId("app-url").content.trim();
+      const language = pickLanguage(navigator.language);
+      const texts = TEXTS[language];
+
+      function draw() {
+        const code = readCode(location.hash);
+        const screen = pickScreen(
+          pickDevice(navigator.userAgent, navigator.maxTouchPoints),
+          code,
+        );
+        document.documentElement.lang = language;
+        document.title = texts.pageTitle;
+        byId("title").textContent = texts.title;
+
+        byId("message").hidden = screen === "invite";
+        byId("steps").hidden = screen !== "invite";
+        if (screen !== "invite") {
+          byId("message").textContent = texts[screen];
+          return;
+        }
+        byId("no-app").textContent = texts.noApp;
+        byId("not-in-store").textContent = texts.notInStore;
+        byId("not-in-store").hidden = appUrl !== "";
+        byId("copy").textContent = appUrl ? texts.copyAndGetApp : texts.copyOnly;
+        byId("copy").hidden = false;
+        byId("result").textContent = "";
+        byId("address").hidden = true;
+        byId("get-app").textContent = texts.getApp;
+        byId("get-app").href = appUrl;
+        byId("get-app").hidden = true;
+        // 앱 받는 주소가 있으면 복사하는 순간 이 페이지를 떠난다. 그 전에 읽게 미리 보인다.
+        byId("paste").textContent = texts.paste;
+        byId("paste").hidden = appUrl === "";
+
+        byId("has-app").textContent = texts.hasApp;
+        byId("open").textContent = texts.open;
+        byId("open").href = appLink(code);
+        byId("kakao").textContent = texts.kakao;
+        byId("kakao").hidden = !isKakaoTalk(navigator.userAgent);
+      }
+
+      async function copyInvite() {
+        const address = inviteLink(readCode(location.hash));
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(address);
+          copied = true;
+        } catch {
+          // 카카오톡 안처럼 복사를 막은 곳이다. 아래에서 손으로 복사할 주소를 보인다.
+        }
+        const next = pickAfterCopy(copied, appUrl);
+        byId("result").textContent = texts[next.result];
+        byId("paste").hidden = false;
+        if (next.showAddress) {
+          byId("address").textContent = address;
+          byId("address").hidden = false;
+          byId("copy").hidden = true;
+          byId("get-app").hidden = !appUrl;
+          byId("result").focus();
+        }
+        if (next.goTo) location.assign(next.goTo);
+      }
+
+      byId("copy").addEventListener("click", copyInvite);
+      addEventListener("hashchange", draw);
+      draw();
+    }
+
+    if (typeof document !== "undefined") start();
+    </script>
+  </body>
+</html>

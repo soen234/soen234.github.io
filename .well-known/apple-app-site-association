@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["9ZH6B5MX49.com.seungheon.babycalendar"],
+        "components": [{ "/": "/baby/" }]
+      }
+    ]
+  }
+}
