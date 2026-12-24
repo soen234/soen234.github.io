@@ -7,7 +7,7 @@
     <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; style-src 'sha256-/ZGAbD6Y+iPu8bxVzUaZ8vtQ7pugn1ti/+lJvMGRcUo='; script-src 'sha256-zLDsmqyRcddb36CQxumjJeB9DY2rTyBqRxfMHXq7l9A='; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-/ZGAbD6Y+iPu8bxVzUaZ8vtQ7pugn1ti/+lJvMGRcUo='; script-src 'sha256-jBEJbaF+Vxb/l0veCito1HD3hb2vvoWAarzKJTUOxEQ='; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -207,7 +207,7 @@
         copyByHand: "Couldn’t copy. Touch and hold the address below to copy it",
         getApp: "Get the app",
         paste:
-          "After you get the app, tap the invite button on its first screen and paste",
+          "After you get the app, tap “I have an invitation” on its first screen and paste",
         hasApp: "Already have the app?",
         open: "Open in the app",
         kakao:
@@ -215,6 +215,29 @@
         broken: "This link is incomplete. Ask the sender for a new one",
         android: "The Android app is on its way",
         computer: "Open this link on your iPhone",
+      },
+      ja: {
+        pageTitle: "赤ちゃん写真カレンダーの招待",
+        title: "家族から赤ちゃん写真カレンダーに招待されました",
+        noApp: "アプリがはじめての方",
+        notInStore:
+          "アプリはまだApp Storeにありません。招待してくれた方に受け取り方を聞いてください",
+        copyAndGetApp: "招待をコピーしてアプリを入手",
+        copyOnly: "招待をコピー",
+        copied: "招待をコピーしました",
+        copyByHand:
+          "コピーできませんでした。下のアドレスを長押ししてコピーしてください",
+        getApp: "アプリを入手",
+        paste:
+          "アプリを入れたら、最初の画面で「招待された方」を押して貼り付けてください",
+        hasApp: "アプリをお持ちの方",
+        open: "アプリで開く",
+        kakao:
+          "アプリがあるのに開かないときは、メニューから別のブラウザで開いてください",
+        broken:
+          "リンクが途中で切れています。送ってくれた方にもう一度もらってください",
+        android: "Androidアプリは準備中です",
+        computer: "iPhoneで開いてください",
       },
     };
 
@@ -225,7 +248,8 @@
     }
 
     function pickLanguage(language) {
-      return /^ko\b/i.test(language ?? "") ? "ko" : "en";
+      const code = (language ?? "").toLowerCase().split("-")[0];
+      return Object.hasOwn(TEXTS, code) ? code : "en";
     }
 
     /** 아이패드는 맥이라고 밝히지만 손가락을 여럿 받는다. 아이폰 앱을 받을 수 있어 아이폰으로 본다. */

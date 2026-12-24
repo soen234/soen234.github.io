@@ -1,0 +1,288 @@
+/* 처리방침, 약관, 문의 페이지가 함께 쓴다. 색은 초대 페이지(invite/index.html)와 같다. */
+:root {
+  --canvas: #fff;
+  --surface: #f3f3f1;
+  --band: #ffe59a;
+  --ink: #171a3d;
+  --ink-secondary: #5c5c5c;
+  --link: #b0431f;
+  --line: #dddcd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #000;
+    --surface: #1c1c1e;
+    --band: #52441c;
+    --ink: #f5f5f5;
+    --ink-secondary: #b4b4ba;
+    --link: #ff9d7c;
+    --line: #38383a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 아이폰의 「글자 크게」 설정을 따른다. 모르는 브라우저는 이 줄을 건너뛴다. */
+  font: -apple-system-body;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui,
+    sans-serif;
+  font-size: max(17px, 1rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:lang(ko) {
+  word-break: keep-all;
+}
+
+:lang(ja) {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", system-ui, sans-serif;
+  line-break: strict;
+}
+
+header {
+  background: var(--band);
+  padding: calc(12px + env(safe-area-inset-top)) 20px 20px;
+}
+
+.langs,
+.title,
+.toc,
+main,
+footer {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 4px;
+  font-size: min(0.9em, 7vw);
+}
+
+.langs > * {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink);
+}
+
+.langs [aria-current] {
+  font-weight: 700;
+}
+
+/* 머리 글자는 「글자 크게」를 따라 커지다 화면 폭에 맞춰 멈춘다. 멈추지 않으면 제목이 낱말 가운데서 끊긴다. */
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+/* 가장 긴 낱말(일본어 앱 이름 열한 글자)이 별이 옆에 들어가지 않으면 별이 아래로 내려가 폭을 다 쓴다. */
+.title > div {
+  flex: 1 1 11em;
+  min-width: 0;
+}
+
+.title img {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.title p {
+  margin: 0;
+}
+
+.app {
+  font-size: min(1em, 8vw);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-size: min(1.65em, 12vw);
+  line-height: 1.3;
+}
+
+/* 일본어 제목은 `wbr` 에서만 줄을 바꾼다. */
+h1:lang(ja) {
+  word-break: keep-all;
+}
+
+.date {
+  font-size: min(0.9em, 8vw);
+}
+
+.toc {
+  padding: 16px 20px 0;
+}
+
+main {
+  padding: 0 20px;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+section,
+.faq,
+.card {
+  scroll-margin-top: 16px;
+}
+
+section {
+  padding-top: 36px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: min(1.25em, 13vw);
+  line-height: 1.35;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+h1,
+h2,
+summary {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+p {
+  margin: 12px 0 0;
+}
+
+ul,
+ol {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+.card {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+dt {
+  color: var(--ink-secondary);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+dd + dt {
+  margin-top: 8px;
+}
+
+details {
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.faq + .faq {
+  margin-top: 10px;
+}
+
+summary {
+  min-height: 52px;
+  padding: 13px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+details[open] {
+  padding-bottom: 16px;
+}
+
+details > :not(summary) {
+  margin-right: 16px;
+  margin-left: 16px;
+}
+
+details > summary + * {
+  margin-top: 0;
+}
+
+.toc li {
+  margin: 0;
+  padding: 6px 0;
+}
+
+.mail {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+footer {
+  margin-top: 48px;
+  padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--ink-secondary);
+  font-size: 0.9em;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+footer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+footer p {
+  margin: 4px 0 0;
+}
