@@ -286,3 +286,16 @@ footer a {
 footer p {
   margin: 4px 0 0;
 }
+
+/* 옛 판으로 가는 링크와 옛 판의 맨 위 한 줄. */
+.old {
+  margin-top: 12px;
+  color: var(--ink-secondary);
+  font-size: 0.9em;
+}
+
+nav.old a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
