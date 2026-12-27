@@ -136,7 +136,7 @@
           <h3>Where a photo was taken</h3>
           <dl>
             <dt>What</dt>
-            <dd>The latitude and longitude recorded in the photos and videos of people who turn on photo locations. When family members view those locations, we also record who viewed them, when and how many times. A viewer's record is kept even if that viewer has not turned on photo locations.</dd>
+            <dd>The latitude and longitude recorded in the photos and videos of people who turn on photo locations. When family members open a day or a map that has those locations, we also record who viewed them, when and how many times. Just opening the day counts as viewing, even without opening the map, and the person who uploaded the locations sees the viewer's name and the number of times. A viewer's record is kept even if that viewer has not turned on photo locations.</dd>
             <dt>Why</dt>
             <dd>To show your family where that day's photos and videos were taken.</dd>
             <dt>Basis</dt>
@@ -158,9 +158,9 @@
           <h3>Invites</h3>
           <dl>
             <dt>What</dt>
-            <dd>A converted value (hash) of the invite code, who created it, how many times it was used, and when a wrong code was entered</dd>
+            <dd>A converted value (hash) of the invite code, who created it, who it is for (grandparents, aunts and uncles, or your partner), how many times it was used, and when a wrong code was entered</dd>
             <dt>Why</dt>
-            <dd>To let in only the family you invited and to stop people from guessing codes.</dd>
+            <dd>To let in only the family you invited, to show who has not joined yet, and to stop people from guessing codes.</dd>
             <dt>Basis</dt>
             <dd>Performance of a contract (Article 15(1)4)</dd>
           </dl>
@@ -213,7 +213,7 @@
           <h3>Access logs</h3>
           <dl>
             <dt>What</dt>
-            <dd>Time of access, IP address, type of app and device, and error records. For each device you are signed in on, we also keep the most recent IP address and type of device.</dd>
+            <dd>Time of access, IP address, type of app and device, and error records. For each device you are signed in on, we also keep the most recent IP address and type of device. Access by people who open an invitation without creating an account is recorded too.</dd>
             <dt>Why</dt>
             <dd>To fix problems and keep others from getting in.</dd>
             <dt>Basis</dt>
@@ -250,18 +250,18 @@
         <p
           id="face-2">The app looks for your baby in your photo library only after you see a notice about it. If you do not want it, you can choose photos yourself and upload them.</p>
         <p
-          id="face-3">Face data is left out of iCloud and computer backups. It is deleted when you choose to delete face data in the app's settings or when you delete the app.</p>
+          id="face-3">Face data is left out of iCloud and computer backups. It stays on the iPhone after you sign out. It is deleted when you delete your account, choose to delete face data in the app's settings, or delete the app.</p>
         <p
           id="device-1">Cutting out the background to make a sticker and making videos smaller also happen on the iPhone. When you make a sticker again or the app decides where to put a speech bubble, it looks only for where a face is in that photo or sticker, on the iPhone. This includes photos you chose yourself. The position it finds is not saved or sent to the server.</p>
         <p
-          id="device-2">The app keeps a copy of your family's photos and notes on your iPhone so that they open quickly. The copy is deleted when you sign out.</p>
+          id="device-2">The app keeps a copy of your family's photos and notes on your iPhone so that they open quickly. To mark what is new, it also records which photos, hearts and comments you have seen, on your iPhone only, for up to 90 days. This record is not sent to the server. Both are deleted when you sign out.</p>
       </section>
       <section id="place">
         <h2>Where a photo was taken</h2>
         <p
           id="place-1">This is off at first. Only the locations of photos and videos uploaded by people who turn it on go to the server, and family members in the same calendar can see them.</p>
         <p
-          id="place-2">You can turn it off in the app's settings. When you do, the locations of photos and videos you already uploaded are deleted from the server too. You can do this even if you are not in any calendar. A place name you put in a speech bubble is text, so it stays until the bubble is edited or deleted.</p>
+          id="place-2">You can turn it off in the app's settings. When you do, the locations of photos and videos you already uploaded are deleted from the server too. The records of who viewed those locations are deleted at the same time. You can do this even if you are not in any calendar. A place name you put in a speech bubble is text, so it stays until the bubble is edited or deleted.</p>
         <p
           id="place-3">In the app you can see who viewed your uploaded locations, and how many times, in the last 30 days. For earlier records, please email us. If there were any views, we send you a summary every 30 days.</p>
         <p
@@ -280,6 +280,10 @@
         <h2>Who can see your information, and provision to third parties</h2>
         <p
           id="share-1">Photos and notes are seen by family members who have joined the same calendar. Items set to be seen only by people who can upload are shown only to the owner and those members. Family members can save what they see or send it elsewhere, so please invite only people you trust.</p>
+        <p
+          id="share-invite">Anyone who has an invite link can see, without signing in, the family title of the person who sent it, the baby's name, how many photos and videos the family can see, who the invite is for, and when it ends. The photos and videos themselves are not shown. This information is no longer available 7 days after the invite was created, once it is canceled, or once 10 people have joined. However, the family title and the baby's name are also part of the link itself, so whoever receives the link or is in the chat it was sent to can still see them after the invite ends. Please send invite links only to family you want to share the calendar with.</p>
+        <p
+          id="share-only-me">You can also set a photo or video so that only you can see it. No one else in the calendar can see it, not even the owner. It still counts toward the storage the calendar uses.</p>
         <p
           id="share-2">The developer looks at stored content only to review something that was reported, when you ask for help and ask us to look, or when it is strictly necessary to fix a problem.</p>
         <p
@@ -302,7 +306,7 @@
           <h3>Photos, videos, notes and photo locations</h3>
           <dl>
             <dt>Period</dt>
-            <dd>Until you delete them, or delete the calendar or your account. The files of a deleted photo are gone within one day. When a photo is deleted or set to be seen only by people who can upload, any monthly video that includes it is deleted too. Journal entries and speech bubbles that another family member also edited, and anything you chose to leave, stay after you delete your account. The locations of photos and videos you leave are deleted when you delete your account.</dd>
+            <dd>Until you delete them, or delete the calendar or your account. The files of a deleted photo are gone within one day. When a photo is deleted or set to be seen only by people who can upload, any monthly video that includes it is deleted too. The same happens when you set a photo so that only you can see it. If you leave a calendar or are removed, photos and videos only you could see are deleted after 30 days. If you come back before then, they are still there. Journal entries and speech bubbles that another family member also edited, and anything you chose to leave, stay after you delete your account. The locations of photos and videos you leave are deleted when you delete your account.</dd>
           </dl>
         </div>
         <div class="card" id="keep-match">
@@ -323,7 +327,7 @@
           <h3>Records of viewing photo locations</h3>
           <dl>
             <dt>Period</dt>
-            <dd>6 months. If the person who uploaded the location or the person who viewed it deletes their account, or the calendar is deleted, we delete the record then.</dd>
+            <dd>6 months. When the person who uploaded the locations turns off photo locations, the records of who viewed them are deleted at the same time. If the person who uploaded the location or the person who viewed it deletes their account, or the calendar is deleted, we delete the record then.</dd>
           </dl>
         </div>
         <div class="card" id="keep-report">
@@ -376,7 +380,7 @@
         <p
           id="destroy-2">Method: electronic files and records are deleted in a way that they cannot be restored. What remains in database backups goes away after 7 days as newer backups replace them.</p>
         <p
-          id="destroy-3">When you delete your account, calendars you own are deleted as a whole. What you uploaded to other families' calendars is deleted too. Monthly videos you made and monthly videos that include your photos are also deleted. If you want, you can choose to leave what you uploaded to other families' calendars, including the monthly videos. Even if you do, your name, your hearts and the locations of your photos and videos are deleted. If a report about you or anything you uploaded, wrote or made is still being reviewed, or another family member has hidden you, everything is deleted even if you choose this. Only journal entries and speech bubbles that another family member also edited remain, with your name removed.</p>
+          id="destroy-3">When you delete your account, calendars you own are deleted as a whole. What you uploaded to other families' calendars is deleted too. Monthly videos you made and monthly videos that include your photos are also deleted. If you want, you can choose to leave what you uploaded to other families' calendars, including the monthly videos. Even if you do, your name, your hearts and the locations of your photos and videos are deleted. Photos and videos only you could see are deleted even if you choose this. If a report about you or anything you uploaded, wrote or made is still being reviewed, or another family member has hidden you, everything is deleted even if you choose this. Only journal entries and speech bubbles that another family member also edited remain, with your name removed.</p>
         <p
           id="destroy-4">Transaction records that the law requires us to keep longer are kept apart from other information and used only for that reason.</p>
       </section>
@@ -409,7 +413,7 @@
           <h3>GitHub, Inc.</h3>
           <dl>
             <dt>Work</dt>
-            <dd>Showing this web page and the invite web page</dd>
+            <dd>Showing this web page and the invite web page, and hosting the notice file the app reads</dd>
           </dl>
         </div>
         <p
@@ -480,11 +484,11 @@
             <dt>Contact</dt>
             <dd><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a></dd>
             <dt>What</dt>
-            <dd>The IP address that visits this web page or the invite web page</dd>
+            <dd>The IP address used when you open this web page or the invite web page, or when the app reads the notice file</dd>
             <dt>Why</dt>
-            <dd>Showing the web page and security</dd>
+            <dd>Showing the web pages, telling you about new versions and maintenance, and security</dd>
             <dt>When and how</dt>
-            <dd>Over an encrypted connection when you open the web page</dd>
+            <dd>Over an encrypted connection when you open a web page and when the app reads the notice file (once a day, and when our server does not respond)</dd>
             <dt>Period</dt>
             <dd>As set out in GitHub's policy</dd>
           </dl>
@@ -492,12 +496,12 @@
         <p
           id="abroad-3">Subscription updates sent by the App Store may be handled briefly by a server in a country other than the one stated above. They contain the transaction number, the subscription status and the account identifier sent when you subscribed, and no photos or notes.</p>
         <p
-          id="abroad-4">You can stop processing you do not want. If you turn off this app's notifications in your iPhone's Settings and then open the app once, the information in notifications is not sent to Apple. From then on, you see news only when you open the app. If you turn off only the notifications for new photos and for hearts and comments in the app's settings, we still tell you how many times your photo locations were viewed. If you turn off photo locations, the coordinates of your photos and videos are not sent to Apple. If you do not want information sent to Google, please sign in with Apple. Both process your sign-in outside the Republic of Korea. Sign-in and processing by Supabase are necessary to run the app, so if you do not want these either, please delete your account. You can also email us.</p>
+          id="abroad-4">You can stop processing you do not want. If you turn off this app's notifications in your iPhone's Settings and then open the app once, the information in notifications is not sent to Apple. From then on, you see news only when you open the app. If you turn off only the notifications for new photos and for hearts and comments in the app's settings, we still tell you how many times your photo locations were viewed. If you turn off photo locations, the coordinates of your photos and videos are not sent to Apple. If you do not want information sent to Google, please sign in with Apple. Both process your sign-in outside the Republic of Korea. Sign-in and processing by Supabase are necessary to run the app, so if you do not want these either, please delete your account. You can also email us. If you also do not want the app to read the notice file about new versions and maintenance from GitHub, please delete the app. Deleting only the app leaves your account and what you uploaded on the server, so if you do not want to keep them, delete your account first.</p>
       </section>
       <section id="rights">
         <h2>Your rights and duties, those of a legal guardian, and how to use them</h2>
         <p
-          id="right-1">You can ask to view, correct or delete your personal information, ask us to stop processing it, and withdraw your consent. You can change or delete your name, photos, notes, photo locations, notifications and account in the app. After you leave or are removed from a calendar, you cannot use the app to delete the photos and notes you uploaded to it, so please email us. The locations uploaded with them stay too, but even after you leave, you can delete them in the app's settings. After your role changes to view only, you can delete only your comments and hearts in the app. To delete the photos and journal entries you added before, please email us. You can also ask the calendar's owner. Even if you email us, we do not delete journal entries and speech bubbles that another family member also edited.</p>
+          id="right-1">You can ask to view, correct or delete your personal information, ask us to stop processing it, and withdraw your consent. You can change or delete your name, photos, notes, photo locations, notifications and account in the app. After you leave or are removed from a calendar, you cannot use the app to delete the photos and notes you uploaded to it, so please email us. The locations uploaded with them stay too, but even after you leave, you can delete them in the app's settings. After your role changes to view only, all you can delete in the app are your comments, your hearts, and photos and videos that only you can see. To delete other photos and journal entries you added before, please email us. You can also ask the calendar's owner. Even if you email us, we do not delete journal entries and speech bubbles that another family member also edited.</p>
         <p
           id="right-2">For anything you cannot do in the app, write to <a href="mailto:soen234@gmail.com">soen234@gmail.com</a>. We reply within 10 days of receiving your request. If you include the support code at the very bottom of the app's settings, we use it to confirm that the request is from you. The code expires within 7 days, so check it again in the app's settings when you write to us. Please do not show it to anyone else.</p>
         <p
@@ -528,6 +532,8 @@
           id="auto-1">The app does not use cookies or advertising identifiers and does not collect what you do in other apps or websites, so there is nothing to refuse.</p>
         <p
           id="auto-2">This web page has no cookies, scripts or analytics tools. GitHub, which hosts the page, may record the IP address of visitors.</p>
+        <p
+          id="auto-3">To tell you about new versions and maintenance, the app reads a small notice file on GitHub once a day, and when our server does not respond. Your iPhone's IP address goes to GitHub then. No account or photo information is sent.</p>
       </section>
       <section id="officer">
         <h2>Privacy contact</h2>
