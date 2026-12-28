@@ -7,7 +7,7 @@
     <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; style-src 'sha256-K11LmZg+RpsHn7ASdhGveFKKxuMrIzywEJ5LuFVcOZw='; script-src 'sha256-IRyJxPsFq8n+6dX9fu+C7Driw2u2Va6AjsHUmYvbBQI='; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-K11LmZg+RpsHn7ASdhGveFKKxuMrIzywEJ5LuFVcOZw='; script-src 'sha256-ByAhMYgQPEs9ABPc/m600utdIuaR2+Zfp0pfnFsySXY='; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -20,11 +20,12 @@
       content="telephone=no, date=no, address=no, email=no"
     />
     <title>아기 사진 캘린더 초대</title>
-    <!-- 카카오톡이 주소마다 담아 둔다. 그림을 바꾸면 파일 이름도 바꾼다. -->
+    <!-- 카카오톡이 주소마다 담아 둔다. 그림을 바꾸면 파일 이름도 바꾼다. 받는 사람의 말을 모르므로 세 말을 한 카드에 넣는다. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="베이비 캘린더" />
-    <meta property="og:title" content="초대장이 왔어요" />
-    <meta property="og:description" content="안에 누가 있을까요? 눌러 보세요" />
+    <meta property="og:title" content="초대장이 왔어요 · You're invited" />
+    <meta property="og:description"
+      content="안에 누가 있을까요? 눌러 보세요 · Tap to open · タップして開く" />
     <meta property="og:image"
       content="https://soen234.github.io/baby/letter.png" />
     <meta property="og:image:width" content="1200" />
@@ -489,14 +490,34 @@
     // 이름을 부르는 법. titles 는 앱이 호칭으로 바로 고르게 하는 말이고 세 말의 차례가 같다.
     const NAMING = {
       ko: {
-        titles: ["엄마", "아빠", "할머니", "할아버지", "이모", "삼촌"],
+        titles: [
+          "엄마",
+          "아빠",
+          "할머니",
+          "할아버지",
+          "외할머니",
+          "외할아버지",
+          "이모",
+          "고모",
+          "삼촌",
+        ],
         titled: (baby, title) => `${baby} ${title}`,
         typed: (name) => `${name} 님`,
         familyOf: (baby) => `${callBaby(baby)}네`,
         someBaby: "아기",
       },
       en: {
-        titles: ["Mom", "Dad", "Grandma", "Grandpa", "Aunt", "Uncle"],
+        titles: [
+          "Mom",
+          "Dad",
+          "Grandma",
+          "Grandpa",
+          "Nana",
+          "Gramps",
+          "Aunt",
+          "Auntie",
+          "Uncle",
+        ],
         titled: (baby, title) => `${baby}’s ${title.toLowerCase()}`,
         typed: (name) => name,
         familyOf: (baby) => `${baby}’s family`,
@@ -508,7 +529,10 @@
           "パパ",
           "おばあちゃん",
           "おじいちゃん",
+          "ばあば",
+          "じいじ",
           "おばさん",
+          "おばちゃん",
           "おじさん",
         ],
         titled: (baby, title) => `${baby}の${title}`,
