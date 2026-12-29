@@ -7,7 +7,7 @@
     <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; style-src 'sha256-h93k485HPX5TqZ4WWEv3+yEpCPRVZpB5oZjNJNJ9pJk='; script-src 'sha256-wvhChmaSpibnlmunekXFEzfKdPNLKwIiLeSETtu4L+A='; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-h93k485HPX5TqZ4WWEv3+yEpCPRVZpB5oZjNJNJ9pJk='; script-src 'sha256-CxluxL47/G60h+jwfaSSoiw44ChnftMhMA5VrvaH+c8='; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -414,7 +414,7 @@
         copy: "그래도 안 열리면 초대장 복사하기",
         copied: "초대장을 복사했어요",
         copyByHand: "복사가 안 됐어요. 아래 주소를 길게 눌러 복사해 주세요",
-        paste: "앱 첫 화면에서 「초대받았어요」\u2060를 누르고 붙여넣어 주세요",
+        paste: "앱 첫 화면에서 「초대받았어요」\u2060를 누르고 붙여 넣어 주세요",
         android: "갤럭시 앱은 준비하고 있어요",
         movie: "그동안 가족에게 사진이나 한 달 영상을 카카오톡으로 받아 보세요",
         movieFrom:
@@ -430,7 +430,7 @@
         useIPhone: "아이폰이 있으면 그 폰에서 초대장을 눌러 주세요",
         oldIPhone: "iOS 18부터 앱을 쓸 수 있어요",
         oldIPhoneHow:
-          "설정의 「일반」에서 「소프트웨어 업데이트」\u2060를 누르고, 다 되면 초대장을 다시 눌러 주세요. 18이 안 나오면 다른 아이폰에서 눌러 주세요",
+          "설정의 「일반」에서 「소프트웨어 업데이트」\u2060를 누르고, 다 되면 초대장을 다시 눌러 주세요. iOS 18 이상이 안 나오면 다른 아이폰에서 눌러 주세요",
         computer: "아이폰에서 카카오톡을 열고 초대장을 눌러 주세요",
         broken: "초대장이 잘려서 왔어요",
         brokenHow: "카카오톡에서 초대장 그림을 바로 눌러 주세요",
@@ -469,7 +469,7 @@
         useIPhone: "If you have an iPhone, tap the invitation there",
         oldIPhone: "The app needs iOS 18 or later",
         oldIPhoneHow:
-          "In Settings, tap General, then Software Update. When it’s done, tap the invitation again. If iOS 18 isn’t offered, tap it on another iPhone",
+          "In Settings, tap General, then Software Update. When it’s done, tap the invitation again. If iOS 18 or later isn’t offered, tap it on another iPhone",
         computer: "On your iPhone, open your messages and tap the invitation",
         broken: "Part of this invitation is missing",
         brokenHow: "Go back to your messages and tap the invitation picture",
@@ -481,11 +481,11 @@
         about: "赤ちゃん写真カレンダー",
         getApp: "アプリを入手",
         notInStore:
-          "アプリはまだApp Storeにありません。招待してくれた方に受け取り方を聞いてください",
+          "アプリはまだApp Storeにありません。招待してくれた方に入手方法を聞いてください",
         again:
-          "アプリを入れたら、招待状をもう一度押してください。この画面が出たら「開く」を押してください",
+          "アプリを入れたら、招待状をもう一度押してください。この画面がまた出たら「アプリを入れたら開く」を押してください",
         againByQR:
-          "アプリを入れたら、QRコードをもう一度読み取ってください。この画面が出たら「開く」を押してください",
+          "アプリを入れたら、QRコードをもう一度読み取ってください。この画面がまた出たら「アプリを入れたら開く」を押してください",
         open: "アプリを入れたら開く",
         kakao:
           "アプリがあるのに開かないときは、メニューから別のブラウザで開いてください",
@@ -495,10 +495,9 @@
           "コピーできませんでした。下のアドレスを長押ししてコピーしてください",
         paste: "アプリの最初の画面で「招待された方」を押して貼り付けてください",
         android: "Androidアプリは準備中です",
-        movie:
-          "それまでは、家族から写真や1か月の動画をメッセージで受け取ってください",
+        movie: "それまでは、家族に写真や1か月の動画をメッセージで送ってもらえます",
         movieFrom:
-          "それまでは、{who}から写真や1か月の動画をメッセージで受け取ってください",
+          "それまでは、{who}に写真や1か月の動画をメッセージで送ってもらえます",
         tell:
           "それまでは、招待してくれた方にメッセージで写真や1か月の動画を頼んでください",
         tellFrom:
@@ -510,7 +509,7 @@
         useIPhone: "iPhoneをお持ちなら、そのiPhoneで招待状を押してください",
         oldIPhone: "アプリはiOS 18から使えます",
         oldIPhoneHow:
-          "「設定」の「一般」で「ソフトウェアアップデート」を押し、終わったら招待状をもう一度押してください。18が出ないときは、別のiPhoneで押してください",
+          "「設定」の「一般」で「ソフトウェアアップデート」を押し、終わったら招待状をもう一度押してください。iOS 18以降が出ないときは、別のiPhoneで押してください",
         computer: "iPhoneでメッセージを開いて、招待状を押してください",
         broken: "招待状が途中で切れています",
         brokenHow: "メッセージに戻って、招待状の画像を押してください",
