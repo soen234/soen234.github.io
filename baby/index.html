@@ -7,7 +7,7 @@
     <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; style-src 'sha256-h93k485HPX5TqZ4WWEv3+yEpCPRVZpB5oZjNJNJ9pJk='; script-src 'sha256-CxluxL47/G60h+jwfaSSoiw44ChnftMhMA5VrvaH+c8='; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-h93k485HPX5TqZ4WWEv3+yEpCPRVZpB5oZjNJNJ9pJk='; script-src 'sha256-o1oK2G9KRBsU+z88yFB19xC0jqcj0GRvnpo9rcoZjq8='; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -633,16 +633,19 @@
       return endsClosed(baby) ? `${baby}이` : baby;
     }
 
-    /** 부른 사람을 부르는 말. 이름을 하나도 모르면 null. */
-    function inviterName(language, inviter, baby) {
+    /** 부른 사람을 부르는 말. 이름을 하나도 모르면 null. `locale` 은 en-GB 처럼 나라까지 적힌 것이다. */
+    function inviterName(language, inviter, baby, locale = "") {
       const naming = NAMING[language];
       if (!inviter) return baby ? naming.familyOf(baby) : null;
       // 보낸 사람의 앱이 다른 말을 써도 받은 사람의 말로 부른다.
       const at = Object.values(NAMING)
-        .map(({ titles }) => titles.indexOf(inviter))
+        .map(({ titles }) => titles.indexOf(inviter === "Mum" ? "Mom" : inviter))
         .find((index) => index >= 0);
       if (at === undefined) return naming.typed(inviter);
-      const title = naming.titles[at];
+      // 영국, 아일랜드, 호주, 뉴질랜드에서는 엄마를 Mum 이라고 쓴다.
+      const saysMum = naming.titles[at] === "Mom" &&
+        /-(GB|IE|AU|NZ)$/i.test(locale);
+      const title = saysMum ? "Mum" : naming.titles[at];
       return baby ? naming.titled(baby, title) : title;
     }
 
@@ -708,7 +711,7 @@
           pickDevice(navigator.userAgent, navigator.maxTouchPoints),
           code,
         );
-        const who = inviterName(language, inviter, baby);
+        const who = inviterName(language, inviter, baby, navigator.language);
         const whoDid = who && `${who}${endsClosed(who) ? "이" : "가"}`;
         document.documentElement.lang = language;
         document.title = texts.pageTitle;
