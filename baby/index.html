@@ -7,7 +7,7 @@
     <!-- 스타일이나 스크립트를 고치면 해시가 바뀐다. deno task test:web 이 맞는 값을 알려 준다. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; img-src 'self'; style-src 'sha256-K11LmZg+RpsHn7ASdhGveFKKxuMrIzywEJ5LuFVcOZw='; script-src 'sha256-ByAhMYgQPEs9ABPc/m600utdIuaR2+Zfp0pfnFsySXY='; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; img-src 'self'; style-src 'sha256-h93k485HPX5TqZ4WWEv3+yEpCPRVZpB5oZjNJNJ9pJk='; script-src 'sha256-wvhChmaSpibnlmunekXFEzfKdPNLKwIiLeSETtu4L+A='; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
@@ -151,6 +151,20 @@
       text-decoration: none;
       cursor: pointer;
       touch-action: manipulation;
+    }
+    .second {
+      margin-top: 12px;
+      border: 2px solid var(--ink);
+      background: none;
+      color: var(--ink);
+    }
+    #not-in-store:not([hidden]) + .button {
+      margin-top: 20px;
+    }
+    #kakao:not(:empty) {
+      margin-top: 12px;
+      text-align: center;
+      text-wrap: balance;
     }
     .again {
       display: flex;
@@ -304,8 +318,10 @@
         <div class="first">
           <a id="get-app" class="button"></a>
           <p id="not-in-store" hidden></p>
+          <a id="open" class="button"></a>
+          <p id="kakao" role="status"></p>
         </div>
-        <div class="again">
+        <div id="again-box" class="again">
           <span id="again-letter" class="picture">
             <svg viewBox="0 0 126 140" aria-hidden="true">
               <rect width="122" height="140" rx="14" fill="#bacadc" />
@@ -364,8 +380,6 @@
           <p id="again"></p>
         </div>
         <div class="rest">
-          <a id="open" class="link"></a>
-          <p id="kakao" role="status"></p>
           <button id="copy" class="link" type="button"></button>
           <p id="result" role="status" tabindex="-1"></p>
           <p id="address" translate="no" hidden></p>
@@ -391,9 +405,10 @@
         notInStore:
           "앱이 아직 스토어에 없어요. 초대한 분께 받는 법을 물어봐 주세요",
         again:
-          "앱을 받은 다음 카카오톡으로 돌아와 초대장을 한\u00a0번\u00a0더 눌러 주세요",
-        againByQR: "앱을 받은 다음 QR을 한\u00a0번\u00a0더 비춰 주세요",
-        open: "앱이 있으면 바로 열기",
+          "앱을 받은 다음 카카오톡에서 초대장을 다시 누르고, 이 화면이 또 나오면 열기를 눌러 주세요",
+        againByQR:
+          "앱을 받은 다음 QR을 다시 비추고, 이 화면이 또 나오면 열기를 눌러 주세요",
+        open: "앱을 받았으면 열기",
         kakao:
           "앱이 있는데 안 열리면 카카오톡 메뉴에서 「다른 브라우저로 열기」\u2060를 눌러 주세요",
         copy: "그래도 안 열리면 초대장 복사하기",
@@ -401,16 +416,21 @@
         copyByHand: "복사가 안 됐어요. 아래 주소를 길게 눌러 복사해 주세요",
         paste: "앱 첫 화면에서 「초대받았어요」\u2060를 누르고 붙여넣어 주세요",
         android: "갤럭시 앱은 준비하고 있어요",
-        movie: "그동안 가족이 만든 한 달 영상을 카카오톡으로 받아 보세요",
-        movieFrom: "그동안 {whoDid} 만든 한 달 영상을 카카오톡으로 받아 보세요",
+        movie: "그동안 가족에게 사진이나 한 달 영상을 카카오톡으로 받아 보세요",
+        movieFrom:
+          "그동안 {who}에게 사진이나 한 달 영상을 카카오톡으로 받아 보세요",
         tell:
-          "그동안 카카오톡에서 초대한 분께 한 달 영상을 보내 달라고 말해 주세요",
+          "그동안 카카오톡에서 초대한 분께 사진이나 한 달 영상을 보내 달라고 말해 주세요",
         tellFrom:
-          "그동안 카카오톡에서 {who}에게 한 달 영상을 보내 달라고 말해 주세요",
+          "그동안 카카오톡에서 {who}에게 사진이나 한 달 영상을 보내 달라고 말해 주세요",
         ask: "보낸 분에게 부탁하기",
         askFrom: "{who}에게 부탁하기",
-        request: "갤럭시에서는 아직 앱이 안 돼요. {baby} 한 달 영상을 보내 주세요",
+        request:
+          "갤럭시에서는 아직 앱이 안 돼요. {baby} 사진이나 한 달 영상을 보내 주세요",
         useIPhone: "아이폰이 있으면 그 폰에서 초대장을 눌러 주세요",
+        oldIPhone: "iOS 18부터 앱을 쓸 수 있어요",
+        oldIPhoneHow:
+          "설정의 「일반」에서 「소프트웨어 업데이트」\u2060를 누르고, 다 되면 초대장을 다시 눌러 주세요. 18이 안 나오면 다른 아이폰에서 눌러 주세요",
         computer: "아이폰에서 카카오톡을 열고 초대장을 눌러 주세요",
         broken: "초대장이 잘려서 왔어요",
         brokenHow: "카카오톡에서 초대장 그림을 바로 눌러 주세요",
@@ -424,9 +444,10 @@
         notInStore:
           "The app isn’t in the App Store yet. Ask the person who invited you how to get it",
         again:
-          "After you get the app, go back to your messages and tap the invitation again",
-        againByQR: "After you get the app, scan the QR code again",
-        open: "Already have the app? Open it",
+          "After you get the app, tap the invitation in your messages again. If you see this page again, tap the open button",
+        againByQR:
+          "After you get the app, scan the QR code again. If you see this page again, tap the open button",
+        open: "Got the app? Open it",
         kakao:
           "Have the app but it doesn’t open? Choose the option to open this page in another browser from the menu",
         copy: "Still not opening? Copy the invitation",
@@ -435,17 +456,20 @@
         paste: "On the app’s first screen, tap “I have an invitation” and paste it",
         android: "The Android app is on its way",
         movie:
-          "In the meantime, your family can send you the monthly videos they make",
-        movieFrom:
-          "In the meantime, {who} can send you the monthly videos they make",
+          "In the meantime, your family can send you photos or a monthly video",
+        movieFrom: "In the meantime, {who} can send you photos or a monthly video",
         tell:
-          "In the meantime, message the person who invited you and ask for the monthly video",
-        tellFrom: "In the meantime, message {who} and ask for the monthly video",
+          "In the meantime, message the person who invited you and ask for photos or a monthly video",
+        tellFrom:
+          "In the meantime, message {who} and ask for photos or a monthly video",
         ask: "Ask the sender",
         askFrom: "Ask {who}",
         request:
-          "The app isn’t on Android yet. Could you send me {baby}’s monthly video?",
+          "The app isn’t on Android yet. Could you send me photos or a monthly video of {baby}?",
         useIPhone: "If you have an iPhone, tap the invitation there",
+        oldIPhone: "The app needs iOS 18 or later",
+        oldIPhoneHow:
+          "In Settings, tap General, then Software Update. When it’s done, tap the invitation again. If iOS 18 isn’t offered, tap it on another iPhone",
         computer: "On your iPhone, open your messages and tap the invitation",
         broken: "Part of this invitation is missing",
         brokenHow: "Go back to your messages and tap the invitation picture",
@@ -458,9 +482,11 @@
         getApp: "アプリを入手",
         notInStore:
           "アプリはまだApp Storeにありません。招待してくれた方に受け取り方を聞いてください",
-        again: "アプリを入れたら、メッセージに戻って招待状をもう一度押してください",
-        againByQR: "アプリを入れたら、QRコードをもう一度読み取ってください",
-        open: "アプリがあればすぐに開く",
+        again:
+          "アプリを入れたら、招待状をもう一度押してください。この画面が出たら「開く」を押してください",
+        againByQR:
+          "アプリを入れたら、QRコードをもう一度読み取ってください。この画面が出たら「開く」を押してください",
+        open: "アプリを入れたら開く",
         kakao:
           "アプリがあるのに開かないときは、メニューから別のブラウザで開いてください",
         copy: "それでも開かないときは招待状をコピー",
@@ -470,17 +496,21 @@
         paste: "アプリの最初の画面で「招待された方」を押して貼り付けてください",
         android: "Androidアプリは準備中です",
         movie:
-          "それまでは、家族が作った1か月の動画をメッセージで受け取ってください",
+          "それまでは、家族から写真や1か月の動画をメッセージで受け取ってください",
         movieFrom:
-          "それまでは、{who}が作った1か月の動画をメッセージで受け取ってください",
+          "それまでは、{who}から写真や1か月の動画をメッセージで受け取ってください",
         tell:
-          "それまでは、招待してくれた方にメッセージで1か月の動画を頼んでください",
-        tellFrom: "それまでは、{who}にメッセージで1か月の動画を頼んでください",
+          "それまでは、招待してくれた方にメッセージで写真や1か月の動画を頼んでください",
+        tellFrom:
+          "それまでは、{who}にメッセージで写真や1か月の動画を頼んでください",
         ask: "送ってくれた方に頼む",
         askFrom: "{who}に頼む",
         request:
-          "Androidではまだアプリが使えません。{baby}の1か月の動画を送ってください",
+          "Androidではまだアプリが使えません。{baby}の写真や1か月の動画を送ってください",
         useIPhone: "iPhoneをお持ちなら、そのiPhoneで招待状を押してください",
+        oldIPhone: "アプリはiOS 18から使えます",
+        oldIPhoneHow:
+          "「設定」の「一般」で「ソフトウェアアップデート」を押し、終わったら招待状をもう一度押してください。18が出ないときは、別のiPhoneで押してください",
         computer: "iPhoneでメッセージを開いて、招待状を押してください",
         broken: "招待状が途中で切れています",
         brokenHow: "メッセージに戻って、招待状の画像を押してください",
@@ -629,6 +659,9 @@
     /** 아이패드는 맥이라고 밝히지만 손가락을 여럿 받는다. 아이폰 앱을 받을 수 있어 아이폰으로 본다. */
     function pickDevice(userAgent, maxTouchPoints) {
       if (/Android/i.test(userAgent)) return "android";
+      // 앱은 iOS 18 부터 깔린다. 판을 밝히지 않으면 막지 않는다.
+      const version = /iPhone OS (\d+)_/.exec(userAgent)?.[1];
+      if (version && Number(version) < 18) return "oldIPhone";
       if (/iPhone|iPad|iPod/.test(userAgent)) return "iphone";
       if (/Macintosh/.test(userAgent) && maxTouchPoints > 1) return "iphone";
       return "computer";
@@ -640,7 +673,7 @@
 
     /** 보일 화면 하나. `invite` 는 앱을 받거나 여는 화면이고 나머지는 같은 이름의 글을 보인다. */
     function pickScreen(device, code) {
-      if (device === "android") return "android";
+      if (device === "android" || device === "oldIPhone") return device;
       if (!code) return "broken";
       return device === "computer" ? "computer" : "invite";
     }
@@ -692,11 +725,12 @@
         byId("not-in-store").textContent = texts.notInStore;
         byId("not-in-store").hidden = !!appUrl;
         byId("again").textContent = isQR ? texts.againByQR : texts.again;
+        byId("again-box").hidden = !appUrl;
         byId("again-letter").hidden = !!isQR;
         byId("again-qr").hidden = !isQR;
         byId("open").textContent = texts.open;
-        // 받을 곳이 없는 동안 이 초대를 쓸 수 있는 사람은 앱을 이미 받은 가족뿐이다.
-        byId("open").className = appUrl ? "link" : "button";
+        // 앱을 받고 돌아온 사람에게도 이 화면이 나온다. 받을 곳이 없는 동안에는 앱을 이미 받은 가족만 이 초대를 쓴다.
+        byId("open").className = appUrl ? "button second" : "button";
         byId("open").href = code ? appLink(code, tail) : "";
         byId("copy").textContent = texts.copy;
         byId("copy").hidden = false;
@@ -714,9 +748,7 @@
         byId("what").textContent = texts[screen];
         byId("how").textContent = isAndroid
           ? who ? fill(movieFrom, { who, whoDid }) : movie
-          : screen === "broken"
-          ? texts.brokenHow
-          : "";
+          : texts[`${screen}How`] ?? "";
         byId("ask").textContent = who ? fill(texts.askFrom, { who }) : texts.ask;
         byId("ask").hidden = !canAsk;
         byId("use-iphone").textContent = texts.useIPhone;
